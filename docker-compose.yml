@@ -1,0 +1,23 @@
+services:
+  face-verification-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: face-verification-service
+    restart: unless-stopped
+    env_file:
+      - ${APP_ENV_FILE:-.env}
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8002
+      INSIGHTFACE_MODEL_NAME: ${INSIGHTFACE_MODEL_NAME:-buffalo_l}
+      INSIGHTFACE_MODEL_ROOT: ${INSIGHTFACE_MODEL_ROOT:-./models}
+      INSIGHTFACE_CTX_ID: ${INSIGHTFACE_CTX_ID:--1}
+      INSIGHTFACE_DET_SIZE: ${INSIGHTFACE_DET_SIZE:-640}
+      SIMILARITY_THRESHOLD: ${SIMILARITY_THRESHOLD:-0.6}
+      MIN_FACE_DETECTION_SCORE: ${MIN_FACE_DETECTION_SCORE:-0.5}
+      MAX_IMAGE_BYTES: ${MAX_IMAGE_BYTES:-5242880}
+    ports:
+      - "${PORT:-8002}:8002"
+    volumes:
+      - ./models:/app/models
